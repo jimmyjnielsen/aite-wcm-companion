@@ -1,0 +1,7 @@
+configuration,task,runs,generations,distinct_dead_ends,contradicted,generations_with_empty_dead_end_category
+So-G4,link_adaptation,5,50,12,1,19
+Op-G4,link_adaptation,5,50,7,0,21
+Op-G4,channel_estimation,6,60,33,0,17
+G4-G4,channel_estimation,10,100,0,0,100
+OSS-OSS,channel_estimation,6,60,0,0,60
+total,,32,320,52,1,

@@ -1,0 +1,39 @@
+{
+  "workspace": {
+    "path": "workspaces",
+    "docker_image": "agent_chn_est",
+    "memory_limit": "16g",
+    "pids_limit": 4096,
+    "use_gpu": true
+  },
+  "tools_config": {
+    "eval_timeout": 600,
+    "sionna_doc_config": {
+      "cache_dir_path": "api_doc_cache",
+      "embedding_model": "nomic-ai/nomic-embed-text-v1.5",
+      "embedding_base_url": "http://localhost:8090",
+      "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "reranker_base_url": "http://localhost:8090",
+      "retrieve_k": 12,
+      "rerank_top_n": 4
+    }
+  },
+  "num_workers": 5,
+  "higher_is_better": false,
+  "population_size": 10,
+  "num_generations": 10,
+  "timeout": 1200,
+  "task_submit_delay": 30.0,
+  "prompt_path": "prompt.md",
+  "num_ideas": 5,
+  "agent_llm": {
+    "model": "google/gemma-4-26B-A4B-it",
+    "base_url": "http://localhost:8002/v1",
+    "temperature": 0.7,
+    "top_p": 0.95
+  },
+  "manager_llm": {
+    "model": "anthropic/claude-opus-4-7",
+    "base_url": "http://localhost:4001/v1"
+  }
+}

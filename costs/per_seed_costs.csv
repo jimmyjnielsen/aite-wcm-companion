@@ -1,0 +1,15 @@
+configuration,run_id,cloud_cost_usd,source
+So-G4,so1,1.64,Anthropic usage export (seed window)
+So-G4,so2,1.73,Anthropic usage export (seed window)
+So-G4,so3,1.76,Anthropic usage export (seed window)
+So-G4,so4,1.70,Anthropic usage export (seed window; approximate)
+So-G4,so5,1.61,Anthropic usage export (seed window)
+Op-G4,op1,3.70,Anthropic usage export (seed window)
+Op-G4,op2,3.14,Anthropic usage export (seed window)
+Op-G4,op3,3.47,Anthropic usage export (seed window)
+Op-G4,op4,3.15,Anthropic usage export (seed window)
+Op-G4,op5,3.60,Anthropic usage export (seed window)
+ML-G4,all seeds,0.30,estimated from token counts (no per-run Mistral billing available)
+ML-ML,single run,1.90,estimated from token counts (no per-run Mistral billing available)
+GPT-5.4 (published run),,21,estimated by gpt54_estimate.py (lower bound)
+G4-G4,all seeds,0.00,local serving only

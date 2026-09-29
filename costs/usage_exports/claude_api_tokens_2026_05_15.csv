@@ -1,0 +1,5 @@
+usage_date_utc,model_version,usage_type,context_window,usage_input_tokens_no_cache,usage_input_tokens_cache_write_5m,usage_input_tokens_cache_write_1h,usage_input_tokens_cache_read,usage_output_tokens,web_search_count,inference_geo,speed
+2026-05-15 21:00,claude-opus-4-7,standard,≤ 200k,20,0,0,0,5,0,global,
+2026-05-15 21:00,claude-sonnet-4-6,standard,≤ 200k,9389,0,0,0,2215,0,global,
+2026-05-15 22:00,claude-sonnet-4-6,standard,≤ 200k,52473,0,0,0,9241,0,global,
+2026-05-15 23:00,claude-sonnet-4-6,standard,≤ 200k,46527,0,0,0,9247,0,global,
