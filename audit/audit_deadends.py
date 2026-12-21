@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Knowledge-state dead-end audit (article Sec. IV-C, response to R1.2).
+"""Knowledge-state dead-end audit (article Sec. IV-D, response to R1.2).
 
 For each run, recovers the knowledge state as it stood after every generation
 from the framework's manager.log (one consolidation response per generation),

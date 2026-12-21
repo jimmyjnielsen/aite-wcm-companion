@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Estimated cloud cost of a fully-cloud GPT-5.4 run of the link-adaptation loop
-(article Sec. IV-D and Fig. 4).
+(article Sec. IV-E and Fig. 4).
 
 Agent token volumes are measured in our ML-G4 runs (agent_tokens_mlg4.json), where
 only the agents were served locally. Manager volumes are measured in our Op-G4 runs

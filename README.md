@@ -3,8 +3,8 @@
 Supporting data and scripts for
 
 > J. J. Nielsen and G. Berardinelli, "Deploying LLM Algorithm-Discovery Agents at
-> the Wireless Edge: Hybrid Patterns and Trade-offs," submitted to *IEEE Wireless
-> Communications* (WCM-26-00362).
+> the Wireless Edge: Hybrid Patterns and Trade-offs," accepted for publication in
+> *IEEE Wireless Communications* (WCM-26-00362).
 
 The experiments run the two-tier discovery loop of the AI Telco Engineer (AITE)
 framework ([paper](https://arxiv.org/abs/2604.19803),
@@ -19,12 +19,14 @@ the article, and our one change to the loop.
 | Path | What it holds | Article |
 |---|---|---|
 | `results/link_adaptation_seeds.csv` | Held-out spectral efficiency of every link-adaptation seed | Table II(a), Fig. 4 |
-| `results/channel_estimation_seeds.csv` | Held-out NVE of every channel-estimation seed, on UMi (seen) and RMa (unseen) | Table II(b), Sec. IV-B |
+| `results/channel_estimation_seeds.csv` | Held-out NVE of every channel-estimation seed, on UMi (seen) and RMa (unseen) | Table II(b), Sec. IV-C |
 | `results/link_adaptation_per_generation_replication.json` | Held-out SE of the running-best workspace per generation, So-G4 and Op-G4 seeds | Fig. 2 |
 | `analysis/stats.py` | Medians, ranges and every p-value quoted in the article and response letter | Sec. IV |
-| `audit/` | Knowledge-state dead-end audit script and per-configuration summary | Sec. IV-C |
-| `costs/cloud_costs.py` | Manager costs and token volumes from the Anthropic usage exports | Table II, Sec. IV-C/D |
-| `costs/gpt54_estimate.py` | Estimated cost of a fully-cloud GPT-5.4 run from measured token volumes | Sec. IV-D, Fig. 4 |
+| `analysis/idea_specificity.py` | Specificity of manager proposals (numerals per idea), per run and manager | Sec. IV-A |
+| `audit/` | Knowledge-state dead-end audit script and per-configuration summary | Sec. IV-D |
+| `costs/cloud_costs.py` | Manager costs and token volumes from the Anthropic usage exports | Table II, Sec. IV-D/E, Fig. 4 |
+| `costs/gpt54_estimate.py` | Estimated cost of a fully-cloud GPT-5.4 run from measured token volumes | Sec. IV-E, Fig. 4 |
+| `costs/agent_tokens_mlg4.json` | Agent token volumes of the ML-G4 runs, from the local vLLM server log (input to `gpt54_estimate.py`) | Sec. IV-E |
 | `costs/per_seed_costs.csv` | Cloud cost per seed and its source | Fig. 4 |
 | `framework/consolidation_prompt.md` | The knowledge-state consolidation prompt, our change to the loop | Sec. III-B |
 | `framework/configs/` | Framework configuration of one run per configuration | Sec. III-A |
@@ -36,6 +38,11 @@ python analysis/stats.py
 python costs/cloud_costs.py
 python costs/gpt54_estimate.py
 ```
+
+`audit/audit_deadends.py`, `analysis/idea_specificity.py` and `scripts/` read the
+framework's run logs and workspaces, which are not included here; each script's
+header gives its arguments. Their outputs are summarised in `audit/audit_summary.csv`
+and in the article.
 
 ## Definitions
 
@@ -62,7 +69,9 @@ python costs/gpt54_estimate.py
 - **Costs.** Claude-managed costs are billed amounts from the provider's usage
   exports (API-key identifiers removed). The per-seed amounts for op4 and op5 cannot
   be recomputed from the exports retained here, and the Op-G4 token count (46K per generation) uses op1-op3, which the retained hourly
-  exports separate cleanly. Mistral costs are estimates: per-run Mistral billing is
+  exports separate cleanly. The channel-estimation Op-G4 figures (54K tokens per generation,
+  $3.93 per seed) come from a daily export, which covers armc2-armc6 fully and armc1 in part;
+  `cloud_costs.py` explains the pro-rating. Mistral costs are estimates: per-run Mistral billing is
   not available on our institutional account. The GPT-5.4 figure is an estimate
   and a lower bound (see `costs/gpt54_estimate.py`).
 - **Hardware.** Local models ran on NVIDIA DGX Spark (GB10, 128 GB unified memory)

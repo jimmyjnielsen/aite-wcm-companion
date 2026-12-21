@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cloud (Anthropic) manager costs and token volumes from the provider's usage
-exports in usage_exports/ (article Table II token counts, Sec. IV-C, Sec. IV-D).
+exports in usage_exports/ (article Table II token counts, Sec. IV-D, Sec. IV-E).
 
 Two independent sources, cross-checked where both exist:
   claude_api_tokens_*.csv  hourly (or daily) token counts per model
@@ -95,6 +95,20 @@ def main():
               f"${(i * pin + o * pout) / 1e6 / w['seeds']:.2f}/seed")
     print(f"  Op-G4 (op1-op3): {(tot_i + tot_o) / (10 * tot_s) / 1e3:.1f}K tokens/gen, "
           f"input {tot_i:,} output {tot_o:,} over {10 * tot_s} generations")
+
+    # Channel estimation, Op-G4 (armc1-armc6): only a daily export covers these
+    # runs. The UTC days 2026-09-13 and 09-14 hold armc2-armc6 in full and the
+    # part of armc1 after midnight (00:00-04:13 of its 21:01-04:13 window); no
+    # other Opus 4.7 runs fall on those days.
+    m = "claude-opus-4-7"
+    i = sum(daily_tok[(d, m)][0] for d in ("2026-09-13", "2026-09-14"))
+    o = sum(daily_tok[(d, m)][1] for d in ("2026-09-13", "2026-09-14"))
+    gens = 10 * (5 + (4 + 13 / 60) / (7 + 12 / 60))
+    print("\nChannel estimation, Op-G4, daily export")
+    pin, pout = PRICING[m]
+    print(f"  armc: input {i:,} output {o:,} over {gens:.1f} generations  "
+          f"{(i + o) / gens / 1e3:.1f}K tokens/gen  "
+          f"${(i * pin + o * pout) / 1e6 / (gens / 10):.2f}/seed (mean)")
 
 
 if __name__ == "__main__":
