@@ -1,0 +1,12 @@
+usage_date_utc,model_version,usage_type,context_window,usage_input_tokens_no_cache,usage_input_tokens_cache_write_5m,usage_input_tokens_cache_write_1h,usage_input_tokens_cache_read,usage_output_tokens,web_search_count,inference_geo,speed
+2026-09-09 13:00,claude-sonnet-4-6,standard,≤ 200k,1452,0,0,0,1089,0,global,
+2026-09-09 14:00,claude-sonnet-4-6,standard,≤ 200k,40606,0,0,0,6234,0,global,
+2026-09-09 15:00,claude-sonnet-4-6,standard,≤ 200k,47287,0,0,0,9205,0,global,
+2026-09-09 16:00,claude-sonnet-4-6,standard,≤ 200k,57648,0,0,0,12509,0,global,
+2026-09-09 17:00,claude-sonnet-4-6,standard,≤ 200k,55308,0,0,0,13072,0,global,
+2026-09-09 18:00,claude-sonnet-4-6,standard,≤ 200k,50126,0,0,0,11786,0,global,
+2026-09-09 19:00,claude-sonnet-4-6,standard,≤ 200k,44959,0,0,0,10957,0,global,
+2026-09-09 20:00,claude-sonnet-4-6,standard,≤ 200k,57907,0,0,0,10479,0,global,
+2026-09-09 21:00,claude-sonnet-4-6,standard,≤ 200k,49579,0,0,0,7458,0,global,
+2026-09-09 22:00,claude-sonnet-4-6,standard,≤ 200k,57146,0,0,0,9637,0,global,
+2026-09-09 23:00,claude-sonnet-4-6,standard,≤ 200k,68224,0,0,0,10579,0,global,

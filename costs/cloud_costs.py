@@ -96,6 +96,22 @@ def main():
     print(f"  Op-G4 (op1-op3): {(tot_i + tot_o) / (10 * tot_s) / 1e3:.1f}K tokens/gen, "
           f"input {tot_i:,} output {tot_o:,} over {10 * tot_s} generations")
 
+    # So-G4 (so1-so5) ran back to back from 2026-09-09 13:51 to 2026-09-10 21:59
+    # UTC. The first so3 attempt (00:51 to about 05:00 on 09-10) was lost to a
+    # power cut and so3 was restarted from generation 0 at 06:39, so the hours that
+    # hold only the lost attempt are left out. Its first minutes share the 00:00
+    # hour with the end of so2 and stay in, which makes the figure slightly high.
+    m = "claude-sonnet-4-6"
+    lost = ("2026-09-10 01:00", "2026-09-10 04:00")
+    sel = [(i, o) for t, mm, i, o in hourly
+           if mm == m and "2026-09-09 13:00" <= t <= "2026-09-10 21:00"
+           and not lost[0] <= t <= lost[1]]
+    i, o = sum(x for x, _ in sel), sum(y for _, y in sel)
+    pin, pout = PRICING[m]
+    print(f"  So-G4 (so1-so5): {(i + o) / 50 / 1e3:.1f}K tokens/gen, "
+          f"input {i:,} output {o:,} over 50 generations  "
+          f"${(i * pin + o * pout) / 1e6 / 5:.2f}/seed (mean)")
+
     # Channel estimation, Op-G4 (armc1-armc6): only a daily export covers these
     # runs. The UTC days 2026-09-13 and 09-14 hold armc2-armc6 in full and the
     # part of armc1 after midnight (00:00-04:13 of its 21:01-04:13 window); no

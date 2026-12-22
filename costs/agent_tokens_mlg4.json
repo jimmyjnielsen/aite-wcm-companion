@@ -1,8 +1,7 @@
 {
- "_source": "vLLM server log (Gemma4-26B-A4B agents) on the DGX Spark, 2026-06-02..04. Integrated 'Avg prompt throughput' and 'Avg generation throughput' (10 s intervals) over each ML-G4 run window. The manager was Mistral Large in the cloud, so the local server carried agent traffic only. 'computed_prompt' counts prompt tokens the server computed, i.e. excluding prefix-cache hits; total_prompt_est = computed_prompt / (1 - mean_prefix_hit). Ten generations, ten agents per generation.",
+ "_source": "vLLM server log (Gemma4-26B-A4B agents) on the DGX Spark, 2026-06-02..04. Integrated 'Avg prompt throughput' and 'Avg generation throughput' (10 s intervals) over each ML-G4 run window. The manager was Mistral Large in the cloud, so the local server carried agent traffic only. 'computed_prompt' counts prompt tokens the server computed, i.e. excluding prefix-cache hits; total_prompt_est = computed_prompt / (1 - mean_prefix_hit). Ten generations, ten agents per generation. Run m3 is left out because it was discarded (see README); the log gives no volumes for run mg.",
  "m1": {"computed_prompt": 536640, "generated": 446201, "mean_prefix_hit": 0.901, "total_prompt_est": 5434056},
  "m2": {"computed_prompt": 537374, "generated": 464829, "mean_prefix_hit": 0.916, "total_prompt_est": 6427328},
- "m3": {"computed_prompt": 500444, "generated": 404799, "mean_prefix_hit": 0.902, "total_prompt_est": 5110949},
  "m4": {"computed_prompt": 544471, "generated": 461183, "mean_prefix_hit": 0.908, "total_prompt_est": 5929677},
  "m5": {"computed_prompt": 533993, "generated": 456761, "mean_prefix_hit": 0.919, "total_prompt_est": 6606686}
 }

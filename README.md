@@ -66,12 +66,18 @@ and in the article.
   moderate approaches at generation 1. The audit covers the 32 runs whose
   per-generation consolidation responses are logged: the ten Claude-managed
   link-adaptation seeds and all twenty-two channel-estimation seeds.
+- **Discarded ML-G4 run.** The five ML-G4 seeds are mg, m1, m2, m4 and m5. A further
+  run, m3, was discarded: a Docker failure in generation 0 made all agents fail, which
+  contaminated the knowledge state for the rest of the run. It has no held-out score and
+  enters no result. `costs/agent_tokens_mlg4.json` covers m1, m2, m4 and m5, as no token
+  volumes are available for mg.
 - **Costs.** Claude-managed costs are billed amounts from the provider's usage
   exports (API-key identifiers removed). The per-seed amounts for op4 and op5 cannot
   be recomputed from the exports retained here, and the Op-G4 token count (46K per generation) uses op1-op3, which the retained hourly
   exports separate cleanly. The channel-estimation Op-G4 figures (54K tokens per generation,
   $3.93 per seed) come from a daily export, which covers armc2-armc6 fully and armc1 in part;
-  `cloud_costs.py` explains the pro-rating. Mistral costs are estimates: per-run Mistral billing is
+  `cloud_costs.py` explains the pro-rating. The So-G4 count (35K per generation) leaves out
+  a first so3 attempt that was lost to a power cut and restarted from generation 0. Mistral costs are estimates: per-run Mistral billing is
   not available on our institutional account. The GPT-5.4 figure is an estimate
   and a lower bound (see `costs/gpt54_estimate.py`).
 - **Hardware.** Local models ran on NVIDIA DGX Spark (GB10, 128 GB unified memory)

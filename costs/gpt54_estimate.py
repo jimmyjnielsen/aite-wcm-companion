@@ -3,7 +3,8 @@
 (article Sec. IV-E and Fig. 4).
 
 Agent token volumes are measured in our ML-G4 runs (agent_tokens_mlg4.json), where
-only the agents were served locally. Manager volumes are measured in our Op-G4 runs
+only the agents were served locally; they cover four of the five seeds (m1, m2, m4,
+m5). Manager volumes are measured in our Op-G4 runs
 (Anthropic hourly usage export, see cloud_costs.py). Both are priced at GPT-5.4
 list rates, with cache hits priced as cached input.
 
@@ -34,7 +35,7 @@ out = median(r["generated"] for r in runs.values())
 agents10 = (uncached * PRICE_IN + (total_in - uncached) * PRICE_CACHED + out * PRICE_OUT) / 1e6
 manager = 10 * (MGR_IN_PER_GEN * PRICE_IN + MGR_OUT_PER_GEN * PRICE_OUT) / 1e6
 
-print(f"agent tokens per run (10 agents x 10 gens, median of 5): "
+print(f"agent tokens per run (10 agents x 10 gens, median of {len(runs)}): "
       f"input {total_in / 1e6:.2f}M ({uncached / 1e6:.2f}M uncached), output {out / 1e6:.2f}M")
 print(f"GPT-5.4 agents, 10 per generation : ${agents10:6.2f}")
 print(f"GPT-5.4 manager, 10 generations   : ${manager:6.2f}")
