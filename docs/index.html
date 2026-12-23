@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algorithm discovery at the wireless edge</title>
+<meta name="description" content="An interactive companion to 'Deploying LLM Algorithm-Discovery Agents at the Wireless Edge' (IEEE Wireless Communications): 2,460 recorded attempts by AI agents to write a better radio algorithm.">
+<style>
+:root{color-scheme:dark;--sea:#0a2540;--deep:#071b30;--lift:#12365a;--line:#2c5379;--sky:#8fd3ff;--mute:#a9c3da;--ink:#fff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.55 "Hanken Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.dark{background:var(--deep)}.lift{background:var(--lift)}
+h1{font-weight:300;font-size:clamp(34px,5vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;max-width:19ch;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(29px,3.6vw,44px);line-height:1.1;letter-spacing:-.015em;margin:0 0 14px;max-width:24ch;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}p{margin:0 0 14px;max-width:68ch}a{color:var(--sky)}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px clamp(24px,4vw,64px);margin-bottom:14px}@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
+.loopcap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px clamp(24px,4vw,64px);margin-top:20px;min-height:150px}@media(max-width:860px){.loopcap{grid-template-columns:minmax(0,1fr);min-height:270px}}
+.note{font-size:14px;color:var(--mute)}#race{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.big{font-size:clamp(28px,3.4vw,42px);font-weight:300;line-height:1.1;display:block}
+button,summary,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1px solid var(--sky);border-radius:22px;background:none;cursor:pointer}
+button[aria-pressed=true]{background:var(--sky);color:var(--deep)}button.go{background:#fff;color:var(--deep);border-color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.two{display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--mute);font-size:13px}
+#hero{padding-top:clamp(28px,4vw,56px);padding-bottom:32px}
+#hero header{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 48px;align-items:end;margin-bottom:20px}
+@media(max-width:860px){#hero header{grid-template-columns:minmax(0,1fr)}}
+#swarm{display:block;width:100%;height:clamp(380px,56vh,600px);touch-action:pan-y}@media(max-width:700px){#swarm{height:640px}}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#fff;color:var(--deep);border-radius:6px;padding:8px 11px;font-size:14px;line-height:1.4;max-width:270px;display:none;white-space:pre-line}
+input[type=range]{width:100%;height:44px;accent-color:var(--sky);margin:0}
+.zones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.zone{border:1px solid var(--line);border-radius:12px;padding:16px;min-height:270px;display:flex;flex-direction:column;gap:12px}
+.zone.edge{background:var(--sea)}.unit{border-radius:8px;padding:12px;background:var(--lift)}.unit p{font-size:14px;line-height:1.4;margin:0;color:var(--mute)}
+#mgr{background:var(--sky);color:var(--deep)}#mgr p{color:var(--deep)}.pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pool i{width:18px;height:18px;border-radius:50%;background:var(--sky)}
+@media(max-width:480px){.zone{padding:9px}.unit{padding:9px}}
+.steps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:0 0 20px}.steps button{padding:0;border-radius:6px;border-color:var(--line)}
+.ideas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.idea{background:var(--lift);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.idea b{font-size:15px;line-height:1.35;font-weight:600}
+.res{font-size:14px}.bar{height:6px;border-radius:3px;background:var(--deep);margin-top:3px}.bar i{display:block;height:6px;border-radius:3px;background:var(--sky)}
+.res.top .bar i{background:#fff}.idea details{margin-top:auto}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--sky);font-size:15px}summary::before{content:"+";width:1.1em;font-size:20px}details[open]>summary::before{content:"\2212"}
+.txt{font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--deep);border-radius:10px;padding:16px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+.key{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--sky)}.key.p{background:var(--pink)}.key.w{background:none;border:2px solid #fff}.key.f{background:#5d82a3}
+</style>
+</head>
+<body>
+<div id="tip" role="status"></div>
+
+<section id="hero" class="band dark"><div class="in">
+<header><h1>2,460 attempts to write a better radio algorithm</h1>
+<div><p>AI agents on a single edge server wrote, tested and rewrote the program that decides how fast a base station sends data. Steered by Claude Opus in the cloud, <strong>four of five searches beat the classic algorithm</strong>. With everything on the local server, two of five did. With two other cloud models, none did.</p>
+<div class="row" style="margin:0"><button class="go" id="replay">Replay the search</button></div></div></header>
+<canvas id="swarm" role="img" aria-label="Every recorded agent attempt, grouped by which model managed the search. Scores rise over generations; nearly half of all attempts fail."></canvas>
+<p class="note" style="max-width:none;margin:12px 0 0"><span class="key"></span>working program &ensp;<span class="key w"></span>the program each search submitted &ensp;<span class="key f"></span>failed attempt. Height is the score during the search, on a stretched scale. These practice scores are not comparable with the final test scores further down. Hover or tap a dot.</p>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>The job: guess how fast you can send</h2>
+<p>A phone's signal changes from moment to moment. The base station picks a data rate for every block it sends, but it only finds out afterwards whether the block arrived. Too fast and blocks are lost. Too slow and capacity is wasted.</p>
+<p>The rule: lose at most 10% of blocks, and deliver as much as possible. This is link adaptation, and the classic answer is a simple feedback rule from 2007 called outer-loop link adaptation (OLLA).</p></div>
+<div><label for="margin"><strong>Try it: how cautious should the sender be?</strong></label>
+<input id="margin" type="range" min="0" max="60" value="8">
+<div class="row note" style="justify-content:space-between;margin:-8px 0 8px"><span>Bold</span><span>Cautious</span></div>
+<svg id="toy" height="210" role="img" aria-label="Blocks sent against a changing signal"></svg>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px"><div><span class="big" id="lost"></span>blocks lost (limit 10%)</div><div><span class="big" id="got"></span>of capacity delivered</div></div>
+<p class="note" style="margin-top:10px">An illustration with an invented signal, not data from the study.</p></div>
+</div></section>
+
+<section class="band lift" id="edge"><div class="in">
+<div class="head"><h2>The vision: a site that designs its own algorithm</h2><div><p>Today an algorithm is designed once, offline, and shipped to every site. Embodied AI at the edge turns that around. A server at the base station keeps a digital twin, a simulated copy of its surroundings. AI models running beside it use the twin to write and test an algorithm made for that place.</p><p>The model that steers the search can run on the same server, or in the cloud. That choice decides what leaves the site.</p></div></div>
+<div class="row" id="loopmode"></div>
+<div class="row"><button class="go" id="loopplay">Play the loop</button><span class="row" id="loopsteps" style="margin:0"></span></div>
+<svg id="scene" role="img" aria-label="A base station in a city, an edge server holding a digital twin of that city and a group of agents, and a manager either in the cloud or on the server, connected in a loop"></svg>
+<div class="loopcap" aria-live="polite"><div><span class="big" id="lt"></span></div><div><p id="lp"></p><p class="note" id="ln"></p></div></div>
+</div></section>
+
+<section class="band dark"><div class="in">
+<div class="head"><h2>One model thinks, ten small ones do the work</h2><div><p>Each generation, a manager proposes five ideas. Ten agents write code for them, run it, read the score and try again. The manager reads the results, updates a short summary of what works, and proposes five more. The agents do nearly all the talking, so where they run decides the bill.</p></div></div>
+<div class="row" id="place"></div>
+<div class="two"><div class="zones"><div class="zone" id="zc"><h3>Cloud</h3></div><div class="zone edge" id="ze"><h3>Edge server</h3><div class="unit" id="evalu"><h3>Evaluator</h3><p>Runs each program on simulated radio channels and returns a score</p></div></div></div>
+<div class="grid"><div><span class="big" id="pc"></span><span id="pcl"></span></div><div><span class="big" id="pr"></span><span id="prl"></span></div><p class="note" id="pn" style="grid-column:1/-1"></p></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="head"><h2>Same models, same settings, very different luck</h2><div><p>Here are three real searches. Two of them are identical in every setting, with Claude Opus as manager. In one, a first-generation idea already works. In the other, all ten first attempts fail, and ten generations are not enough to catch up.</p></div></div>
+<div class="row" id="which"></div>
+<svg id="climb" height="230" role="img" aria-label="Best search score so far by generation for the three searches"></svg>
+<p id="story" style="margin-top:18px"></p>
+<div class="steps" id="steps" aria-label="Generation"></div>
+<div class="ideas" id="ideas"></div>
+<p class="note" id="unl" style="margin-top:12px"></p>
+<details><summary>What the manager wrote down after this generation</summary><div class="txt" id="know"></div></details>
+<details><summary>The program this search submitted</summary><pre id="code"></pre></details>
+</div></section>
+
+<section class="band lift"><div class="in">
+<div class="head"><h2>One search is one draw</h2><div><p>Every search submits its best program to a final test on simulated radio channels, from the same city scene, that it has never seen. The dashed line is the classic algorithm. Imagine you can afford a single search with each manager.</p></div></div>
+<div class="row"><button class="go" id="draw">Draw one search each</button><button id="undraw">Show all</button></div>
+<div class="grid" id="race"></div>
+<p class="note" style="margin-top:18px;max-width:80ch"><span class="key p"></span>ended above the classic algorithm &ensp;<span class="key"></span>ended below it. Final-test spectral efficiency (bits per second per hertz) of the best program so far, by generation. Values below 3.1 are outside the plotted range, including one Mistral search that ended at 2.61. Draws pick among the five searches we ran. Opus against Sonnet, searches above the line: Fisher exact one-sided p&nbsp;=&nbsp;0.024. The medians differ less clearly (Mann–Whitney p&nbsp;=&nbsp;0.095).</p>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="head"><h2>A good manager costs a few dollars, because the work stays local</h2><div><p>Only the manager is billed in the hybrid setup. Steering with Opus costs about $3.40 per search, roughly one-third of a fully-cloud loop of the same size and one-sixth of the published one. The published cloud search still scored highest.</p></div></div>
+<svg id="cost" height="400" role="img" aria-label="Final score against cloud cost per search"></svg>
+<p class="note" style="margin-top:12px;max-width:80ch"><span class="key p"></span>above the classic algorithm &ensp;<span class="key"></span>below. One dot per search; the hollow one is a published result. Claude costs are billed; Mistral costs are estimated from token counts. The GPT-5.4 cost is our estimate and a lower bound, for one published run with 20 agents per generation. One Mistral-managed search at 2.61 is below the range. Running the local server is not included in the cost.</p>
+</div></section>
+
+<section class="band dark"><div class="in">
+<div class="head"><h2>On a second task, the choice of manager made no clear difference</h2><div><p>We repeated the experiment on channel estimation, where agents write code that reconstructs a radio channel from a few pilot signals. Every setup did far better than a simple textbook method. But two searches with the same manager could end further apart than searches with different managers, so we cannot tell whether a better manager helps. With six to ten searches per setup, only a very large effect can be ruled out.</p></div></div>
+<div class="row" id="chan"></div>
+<svg id="ce" height="330" role="img" aria-label="Channel estimation error of every search"></svg>
+<p class="note" style="margin-top:12px;max-width:80ch"><span class="key p"></span>better than the published GPT-5.4 run &ensp;<span class="key"></span>worse. The tick marks the median. <span id="cen"></span></p>
+<h3 style="margin-top:44px">The two tasks ask different things of the models</h3>
+<div class="two" style="margin-top:14px;align-items:start"><div><p><strong>Link adaptation</strong> needs a short control program that turns simple feedback, received or lost, into a speed choice. Each test is a quick simulation, so an agent can try many versions.</p></div>
+<div><p><strong>Channel estimation</strong> needs code written against a specialised simulation library, handling data in seven dimensions. Each test is a heavier simulation that needs a graphics processor, so fewer attempts fit in the time.</p></div></div>
+<p style="margin-top:14px;max-width:75ch">Good ideas from the manager only help if the agents can turn them into working code and have time to improve it. This may be why the manager mattered on one task and not visibly on the other, but we did not test that directly.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What to take away</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><h3>You do not need a cluster</h3><p>One workstation-class server can host the agents and the testing for link adaptation.</p></div>
+<div><h3>Budget for several searches</h3><p>A single search may not give you a usable algorithm, even with the best manager we tried.</p></div>
+<div><h3>Spend on the manager, or on repeats</h3><p>A cloud manager made success more frequent on link adaptation. Running fully locally costs nothing in the cloud, but expect to repeat it.</p></div>
+<div><h3>Match the task to the models</h3><p>The local models must be able to write and test the kind of code a task needs. Results on one task may not carry over to another, so try yours before relying on them.</p></div>
+<div><h3>Not shown yet</h3><p>Everything here was tested in simulation. Running such algorithms in a live network needs safeguards that remain open.</p></div></div>
+<h3 style="margin-top:36px">The article</h3>
+<p>J. J. Nielsen and G. Berardinelli, “Deploying LLM Algorithm-Discovery Agents at the Wireless Edge: Hybrid Patterns and Trade-offs,” accepted for publication in <em>IEEE Wireless Communications</em>. <a href="https://github.com/jimmyjnielsen/aite-wcm-companion">Data and analysis scripts</a>.</p>
+<p>The searches use the loop and both tasks of the <a href="https://arxiv.org/abs/2604.19803">AI Telco Engineer</a>, which also published the GPT-5.4 and GPT-OSS reference scores.</p>
+<details><summary>All link-adaptation results as a table</summary><div class="scroll"><table><thead><tr><th>Manager</th><th>Search</th><th>Final score</th><th>Cloud cost</th></tr></thead><tbody id="tab"></tbody></table></div></details>
+<p class="note" style="margin-top:24px">MULTIPLY-6G has received funding from the Smart Networks and Services Joint Undertaking (SNS JU) under the European Union's Horizon Europe research and innovation programme under Grant Agreement No. 101293106.</p>
+</div></section>
+
+<script src="data/site.js"></script><script src="data/runs.js"></script><script src="page.js"></script>
+</body></html>

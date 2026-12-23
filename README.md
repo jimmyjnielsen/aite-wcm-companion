@@ -14,6 +14,8 @@ The framework itself is not redistributed here (its licence is non-commercial);
 this repository holds our per-seed results, the analysis behind every number in
 the article, and our one change to the loop.
 
+**Interactive project page:** https://jimmyjnielsen.github.io/aite-wcm-companion/
+
 ## Contents
 
 | Path | What it holds | Article |
@@ -21,6 +23,9 @@ the article, and our one change to the loop.
 | `results/link_adaptation_seeds.csv` | Held-out spectral efficiency of every link-adaptation seed | Table II(a), Fig. 4 |
 | `results/channel_estimation_seeds.csv` | Held-out NVE of every channel-estimation seed, on UMi (seen) and RMa (unseen) | Table II(b), Sec. IV-C |
 | `results/link_adaptation_per_generation_replication.json` | Held-out SE of the running-best workspace per generation, So-G4 and Op-G4 seeds | Fig. 2 |
+| `results/link_adaptation_per_generation_earlier_runs.json` | The same for the G4-G4 and ML-G4 seeds, copied from the data behind the figure (no workspace IDs for ML-G4) | Fig. 2 |
+| `docs/` | Interactive project page: the edge concept, all 2,460 link-adaptation attempts, three runs idea by idea, and the results | Sec. IV |
+| `scripts/extract_site_runs.py`, `scripts/build_site_data.py` | Extract the page's data from the run logs (not included) and check it against `results/` | |
 | `analysis/stats.py` | Medians, ranges and every p-value quoted in the article and response letter | Sec. IV |
 | `analysis/idea_specificity.py` | Specificity of manager proposals (numerals per idea), per run and manager | Sec. IV-A |
 | `audit/` | Knowledge-state dead-end audit script and per-configuration summary | Sec. IV-D |
