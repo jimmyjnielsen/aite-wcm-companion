@@ -60,9 +60,17 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 <p class="note" style="max-width:none;margin:12px 0 0"><span class="key"></span>working program &ensp;<span class="key w"></span>the program each search submitted &ensp;<span class="key f"></span>failed attempt. Height is the score during the search, on a stretched scale. These practice scores are not comparable with the final test scores further down. Hover or tap a dot.</p>
 </div></section>
 
+<section class="band lift" id="edge"><div class="in">
+<div class="head"><h2>The vision: a site that designs its own algorithm</h2><div><p>Today an algorithm is designed once, offline, and shipped to every site. Embodied AI at the edge turns that around. A server at the base station keeps a digital twin, a simulated copy of its surroundings. AI models running beside it use the twin to write and test an algorithm made for that place.</p><p>The model that steers the search can run on the same server, or in the cloud. That choice decides what leaves the site.</p></div></div>
+<div class="row" id="loopmode"></div>
+<div class="row"><button class="go" id="loopplay">Play the loop</button><span class="row" id="loopsteps" style="margin:0"></span></div>
+<svg id="scene" role="img" aria-label="A base station in a city, an edge server holding a digital twin of that city and a group of agents, and a manager either in the cloud or on the server, connected in a loop"></svg>
+<div class="loopcap" aria-live="polite"><div><span class="big" id="lt"></span></div><div><p id="lp"></p><p class="note" id="ln"></p></div></div>
+</div></section>
+
 <section class="band"><div class="in two">
 <div><h2>The job: guess how fast you can send</h2>
-<p>A phone's signal changes from moment to moment. The base station picks a data rate for every block it sends, but it only finds out afterwards whether the block arrived. Too fast and blocks are lost. Too slow and capacity is wasted.</p>
+<p>Take one such algorithm: the one that decides how fast to send. A phone's signal changes from moment to moment. The base station picks a data rate for every block it sends, but it only finds out afterwards whether the block arrived. Too fast and blocks are lost. Too slow and capacity is wasted.</p>
 <p>The rule: lose at most 10% of blocks, and deliver as much as possible. This is link adaptation, and the classic answer is a simple feedback rule from 2007 called outer-loop link adaptation (OLLA).</p></div>
 <div><label for="margin"><strong>Try it: how cautious should the sender be?</strong></label>
 <input id="margin" type="range" min="0" max="60" value="8">
@@ -72,16 +80,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 <p class="note" style="margin-top:10px">An illustration with an invented signal, not data from the study.</p></div>
 </div></section>
 
-<section class="band lift" id="edge"><div class="in">
-<div class="head"><h2>The vision: a site that designs its own algorithm</h2><div><p>Today an algorithm is designed once, offline, and shipped to every site. Embodied AI at the edge turns that around. A server at the base station keeps a digital twin, a simulated copy of its surroundings. AI models running beside it use the twin to write and test an algorithm made for that place.</p><p>The model that steers the search can run on the same server, or in the cloud. That choice decides what leaves the site.</p></div></div>
-<div class="row" id="loopmode"></div>
-<div class="row"><button class="go" id="loopplay">Play the loop</button><span class="row" id="loopsteps" style="margin:0"></span></div>
-<svg id="scene" role="img" aria-label="A base station in a city, an edge server holding a digital twin of that city and a group of agents, and a manager either in the cloud or on the server, connected in a loop"></svg>
-<div class="loopcap" aria-live="polite"><div><span class="big" id="lt"></span></div><div><p id="lp"></p><p class="note" id="ln"></p></div></div>
-</div></section>
-
 <section class="band dark"><div class="in">
-<div class="head"><h2>One model thinks, ten small ones do the work</h2><div><p>Each generation, a manager proposes five ideas. Ten agents write code for them, run it, read the score and try again. The manager reads the results, updates a short summary of what works, and proposes five more. The agents do nearly all the talking, so where they run decides the bill.</p></div></div>
+<div class="head"><h2>One model thinks, ten small ones do the work</h2><div><p>Each generation, a manager proposes five ideas. Ten agents write code for them, run it, read the score and try again. The manager reads the results, updates a short summary of what works, and proposes five more. The agents do nearly all the talking, so where they run decides the bill.</p><p>In our cloud-managed searches, the manager also received the code the agents wrote. That differs from the vision above, where only scores and a summary written on site would be sent.</p></div></div>
 <div class="row" id="place"></div>
 <div class="two"><div class="zones"><div class="zone" id="zc"><h3>Cloud</h3></div><div class="zone edge" id="ze"><h3>Edge server</h3><div class="unit" id="evalu"><h3>Evaluator</h3><p>Runs each program on simulated radio channels and returns a score</p></div></div></div>
 <div class="grid"><div><span class="big" id="pc"></span><span id="pcl"></span></div><div><span class="big" id="pr"></span><span id="prl"></span></div><p class="note" id="pn" style="grid-column:1/-1"></p></div></div>
